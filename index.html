@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Phrase Flip - 英会話フレーズ暗記</title>
+
+<!-- PWA / iOS ホーム画面対応 -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Phrase Flip">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ===== 学習画面 ===== -->
+  <section id="studyScreen" class="screen active">
+    <header class="top-bar">
+      <button class="icon-btn" id="openListBtn" aria-label="一覧">☰</button>
+      <div class="progress-wrap">
+        <div class="progress-text" id="progressText">0 / 0</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <button class="icon-btn" id="openAddBtn" aria-label="追加">＋</button>
+    </header>
+
+    <div class="filter-row">
+      <button class="chip active" data-filter="unmastered">未習得のみ</button>
+      <button class="chip" data-filter="all">すべて</button>
+    </div>
+
+    <div class="card-stage" id="cardStage">
+      <div class="card" id="card">
+        <div class="card-face card-front">
+          <div class="mastered-badge" id="masteredBadge">✓ 覚えた</div>
+          <p class="phrase-text" id="frontPhrase">Loading...</p>
+          <p class="tap-hint">タップして意味を見る</p>
+        </div>
+        <div class="card-face card-back">
+          <p class="back-phrase" id="backPhrase"></p>
+          <p class="meaning-text" id="backMeaning"></p>
+          <div class="examples" id="backExamples"></div>
+          <p class="tap-hint">タップして次へ</p>
+        </div>
+      </div>
+      <button class="master-btn" id="masterBtn">覚えた ✓</button>
+    </div>
+
+    <p class="empty-msg" id="emptyMsg" hidden>未習得のフレーズがありません。<br>「すべて」に切り替えるか、右上の＋から追加してください。</p>
+  </section>
+
+  <!-- ===== 一覧画面 ===== -->
+  <section id="listScreen" class="screen">
+    <header class="top-bar">
+      <button class="icon-btn" id="closeListBtn" aria-label="戻る">←</button>
+      <div class="title">フレーズ一覧</div>
+      <button class="icon-btn" id="openAddBtn2" aria-label="追加">＋</button>
+    </header>
+    <input type="text" id="searchInput" class="search-input" placeholder="検索...">
+    <div class="filter-row">
+      <button class="chip active" data-listfilter="all">すべて</button>
+      <button class="chip" data-listfilter="unmastered">未習得</button>
+      <button class="chip" data-listfilter="mastered">習得済み</button>
+    </div>
+    <ul class="phrase-list" id="phraseList"></ul>
+  </section>
+
+  <!-- ===== 追加・編集画面 ===== -->
+  <section id="editScreen" class="screen">
+    <header class="top-bar">
+      <button class="icon-btn" id="cancelEditBtn" aria-label="キャンセル">←</button>
+      <div class="title" id="editTitle">フレーズを追加</div>
+      <button class="icon-btn" id="deleteEditBtn" aria-label="削除" hidden>🗑</button>
+    </header>
+    <form id="editForm" class="edit-form">
+      <label>フレーズ<span class="req">*</span>
+        <input type="text" id="inputPhrase" required placeholder="例: How's it going?">
+      </label>
+      <label>意味<span class="req">*</span>
+        <input type="text" id="inputMeaning" required placeholder="例: 調子どう?">
+      </label>
+      <label>例文 1
+        <input type="text" id="inputEx1" placeholder="例文を入力">
+      </label>
+      <label>例文 2
+        <input type="text" id="inputEx2" placeholder="例文を入力">
+      </label>
+      <label>例文 3
+        <input type="text" id="inputEx3" placeholder="例文を入力">
+      </label>
+      <button type="submit" class="save-btn">保存する</button>
+    </form>
+  </section>
+
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
